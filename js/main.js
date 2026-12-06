@@ -35,6 +35,25 @@ noteBtn.addEventListener("click", function () {
 //   between "light" and "dark", change its text, and update aria-pressed.
 
 
+const themeBtn = document.querySelector("#themeBtn");
+
+// Switch between light and dark mode
+themeBtn.addEventListener("click", function () {
+  const html = document.documentElement;
+  const currentTheme = html.getAttribute("data-bs-theme");
+
+  if (currentTheme === "dark") {
+    html.setAttribute("data-bs-theme", "light");
+    themeBtn.textContent = "Dark mode";
+    themeBtn.setAttribute("aria-pressed", "false");
+  } else {
+    html.setAttribute("data-bs-theme", "dark");
+    themeBtn.textContent = "Light mode";
+    themeBtn.setAttribute("aria-pressed", "true");
+  }
+});
+
+
 // PART C: CARDS FROM THE ARRAY
 // - priceLabel(price): "Free" if 0, "Under $5" if less than 5, else "$" + price.
 // - cardHTML(item): returns the HTML for one card
