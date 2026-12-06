@@ -1,4 +1,5 @@
-
+// AI assistance: I used ChatGPT to help write and explain
+// JavaScript functions, event listeners, and debug the page.
 // Lab 7 &8: Campus Cafe page (index.html). Test after each step.
 // AI Usage: I used ChatGPT to help generate and explain
 // JavaScript code based on the lab requirements.
@@ -102,3 +103,25 @@ function cardHTML(item) {
 const tourList = document.querySelector("#tourList");
 
 tourList.innerHTML = items.map(cardHTML).join("");
+
+
+// Select the saved items counter
+const savedCount = document.querySelector("#savedCount");
+
+// Handle save and unsave button clicks
+tourList.addEventListener("click", function (event) {
+  const button = event.target.closest(".save-btn");
+
+  if (!button) {
+    return;
+  }
+
+  const isSaved = button.classList.toggle("is-saved");
+
+  button.textContent = isSaved ? "Saved" : "Save";
+
+  button.setAttribute("aria-pressed", String(isSaved));
+
+  savedCount.textContent =
+    tourList.querySelectorAll(".save-btn.is-saved").length;
+});
