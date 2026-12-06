@@ -63,3 +63,42 @@ themeBtn.addEventListener("click", function () {
 // - Draw the cards into #tourList with map and join.
 // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
 //   #savedCount always shows how many items are saved.
+
+
+// Create a price label
+function priceLabel(price) {
+  if (price === 0) {
+    return "Free";
+  } else if (price < 5) {
+    return "Under $5";
+  } else {
+    return "$" + price;
+  }
+}
+
+// Create HTML for each menu card
+function cardHTML(item) {
+  return `
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h2 class="card-title h5">${item.title}</h2>
+          <p class="card-text">${item.category}</p>
+          <p class="card-text">${priceLabel(item.price)}</p>
+          <button
+            type="button"
+            class="btn btn-outline-primary save-btn"
+            data-id="${item.id}"
+            aria-pressed="false">
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Display all menu cards
+const tourList = document.querySelector("#tourList");
+
+tourList.innerHTML = items.map(cardHTML).join("");

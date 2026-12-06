@@ -5,3 +5,27 @@
 .filter-btn.is-active {
   outline: 3px solid var(--bs-primary-border);
 }
+
+#tourList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+#tourList > div {
+  width: 100%;
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+  #tourList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  #tourList {
+    grid-template-columns: 1fr;
+  }
+}
